@@ -111,7 +111,8 @@ function readLegacyExpense(entry) {
 
 export function hasLocalExpenseBackup() {
   try {
-    return window.localStorage.getItem(legacyKey) !== null
+    const value = window.localStorage.getItem(legacyKey)
+    return value !== null && !/^\[\s*\]$/.test(value.trim())
   } catch {
     return false
   }
