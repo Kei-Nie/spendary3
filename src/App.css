@@ -41,12 +41,34 @@
 .brand-mark i { height: 4px; border-radius: 50%; background: #fff1dd; }
 .brand-mark i:last-child { opacity: .58; }
 
-.masthead-caption {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: .12em;
+.account-button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--accent);
+  font-size: 13px;
   white-space: nowrap;
 }
+
+.account-button:hover { background: #f4e8d9; }
+.account-dialog .detail-header h2 { font-size: 24px; }
+.account-form { display: grid; gap: 14px; padding-top: 17px; }
+.account-form .form-section input {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fffcf6;
+  color: var(--ink);
+}
+.account-form input[aria-invalid="true"] { border-color: var(--accent); }
+.account-form .text-button { justify-self: center; }
+.account-email, .account-notice { color: var(--muted); overflow-wrap: anywhere; }
+.account-notice { font-size: 14px; line-height: 1.5; }
+.account-button:disabled, .account-dialog button:disabled { opacity: .65; cursor: default; }
 
 .diary { padding-block: 30px max(24px, env(safe-area-inset-bottom)); }
 .day-heading { margin-bottom: 22px; }
