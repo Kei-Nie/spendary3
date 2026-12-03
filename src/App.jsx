@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Account from './Account.jsx'
-import { categories, expenseDate, expensesFor, migrateLocalExpenses } from './expenses.js'
+import { categories, expenseDate, expensesFor, hasLocalExpenseBackup, migrateLocalExpenses } from './expenses.js'
 import { supabase } from './supabase.js'
 import './App.css'
 
@@ -267,7 +267,10 @@ function ExpenseDiary({ userId, checkingSession, onRequestLogin }) {
                   {checkingSession || loading ? (
                     <p role="status">正在加载消费记录…</p>
                   ) : !api ? (
-                    <p>登录后查看消费记录</p>
+                    <>
+                      <p>登录后查看消费记录</p>
+                      {hasLocalExpenseBackup() && <span>此浏览器有待导入的旧记录，登录后会导入当前账号。</span>}
+                    </>
                   ) : loadError ? (
                     <p>云端消费记录暂不可用</p>
                   ) : (

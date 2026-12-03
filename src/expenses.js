@@ -109,6 +109,14 @@ function readLegacyExpense(entry) {
   return { ...entry, id: entry.id.toLowerCase(), day: expenseDate(date) }
 }
 
+export function hasLocalExpenseBackup() {
+  try {
+    return window.localStorage.getItem(legacyKey) !== null
+  } catch {
+    return false
+  }
+}
+
 export async function migrateLocalExpenses(userId, api, signal) {
   if (window.localStorage.getItem(legacyKey) === null) return
 
